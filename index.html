@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arfa Copy Centre - Solusi Cepat Fotocopy & Digital Printing</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==============================
+           RESET & PENGATURAN DASAR
+           ============================== */
+        :root {
+            --primary-blue: #3498db;
+            --primary-green: #2ecc71;
+            --light-blue: #e0f7fa;
+            --white: #ffffff;
+            --dark-text: #333;
+            --light-text: #555;
+            --bg-light: #f9f9f9;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--bg-light);
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 { font-weight: 600; margin-bottom: 1rem; }
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-text);
+            margin-bottom: 3rem;
+        }
+        p { color: var(--light-text); margin-bottom: 1rem; font-weight: 300; }
+        section { padding: 5rem 0; }
+
+        /* ==============================
+           HEADER & NAVIGASI (DENGAN CTA)
+           ============================== */
+        .header {
+            background: var(--white);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .header-right-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-menu ul { display: flex; list-style: none; }
+        .nav-menu li { margin-left: 2rem; }
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        .nav-menu a:hover { color: var(--primary-blue); }
+        .nav-menu a:hover::after { width: 100%; }
+
+        .btn-header-cta {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .btn-header-cta:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+        .menu-toggle .bar {
+            height: 3px;
+            width: 100%;
+            background-color: var(--dark-text);
+            border-radius: 10px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* ==============================
+           HERO SECTION (DINAMIS)
+           ============================== */
+        .hero {
+            /* [PENTING] Ganti URL gambar ini dengan foto toko Anda sendiri!
+               Pastikan foto sudah dikompres di TinyPNG.com
+            */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1544716278-e513176f20b5?q=80&w=1974&auto=format&fit=crop')
+                        no-repeat center center;
+
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+
+            animation: kenBurnsEffect 20s infinite ease-in-out;
+        }
+
+        .hero-content {
+            animation: fadeIn 1.5s ease-out;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        .hero p.hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: #f0f0f0;
+            font-weight: 300;
+            height: 2.5rem;
+        }
+        .cursor {
+            display: inline-block;
+            background-color: var(--primary-green);
+            width: 3px;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        .btn-hero-primary {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+        .btn-hero-primary:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        }
+        .btn-hero-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+        .btn-hero-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        @keyframes kenBurnsEffect {
+            0% { background-position: center center; background-size: 100%; }
+            50% { background-position: center top; background-size: 110%; }
+            100% { background-position: center center; background-size: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ==============================
+           KEUNGGULAN KAMI
+           ============================== */
+        #keunggulan {
+            background-color: var(--white);
+            /* [UPDATE] Atur ulang padding atas karena banner hilang */
+            padding-top: 5rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        .feature-item { padding: 1.5rem; }
+        .feature-item-icon { margin-bottom: 1rem; }
+        .feature-item-icon svg { width: 50px; height: 50px; stroke: var(--primary-blue); stroke-width: 2; }
+        .feature-item h3 { font-size: 1.4rem; font-weight: 600; color: var(--dark-text); }
+        .feature-item p { font-size: 0.9rem; }
+
+        /* ==============================
+           LAYANAN KAMI
+           ============================== */
+        #layanan { background-color: var(--bg-light); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            text-align: left;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .service-card-icon { color: var(--primary-blue); margin-right: 1.5rem; flex-shrink: 0; }
+        .service-card-icon svg { width: 40px; height: 40px; stroke: var(--primary-blue); stroke-width: 2; }
+        .service-card-content h3 { font-size: 1.5rem; color: var(--dark-text); margin-bottom: 0.5rem; }
+
+        /* ==============================
+           PRODUK KAMI
+           ============================== */
+        #produk { background-color: var(--white); }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .product-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 2rem;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .product-card-icon-large { font-size: 4rem; color: var(--primary-blue); margin-bottom: 1.5rem; }
+        .product-card-icon-large svg { width: 50px; height: 50px; stroke: var(--primary-blue); stroke-width: 2; }
+        .product-card-content { padding: 0; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .product-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 600; }
+
+        /* ==============================
+           LOKASI KAMI
+           ============================== */
+        #lokasi { background-color: var(--bg-light); text-align: center; }
+        .lokasi-alamat {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+        .map-container {
+            max-width: 800px;
+            margin: auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .map-container iframe { display: block; }
+
+        /* ==============================
+           HALAMAN KONTAK (FORM)
+           ============================== */
+        #form-kontak { background: var(--white); }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-top: -2.5rem;
+            margin-bottom: 3rem;
+        }
+        .kontak-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            background: var(--white);
+            border-radius: 8px;
+        }
+        .kontak-info h3 { font-size: 1.5rem; color: var(--dark-text); margin-bottom: 2rem; }
+        .info-item { display: flex; align-items: flex-start; margin-bottom: 1.5rem; gap: 1rem; }
+        .info-item-icon { flex-shrink: 0; margin-top: 3px; }
+        .info-item-icon svg { width: 20px; height: 20px; stroke: var(--primary-blue); stroke-width: 2.5; }
+        .info-item-text p { margin: 0; line-height: 1.6; color: var(--dark-text); font-weight: 300; }
+        .info-item-text p strong { font-weight: 600; color: var(--dark-text); }
+        .social-media-icons { margin-top: 2rem; }
+        .social-media-icons h4 { font-size: 1.1rem; margin-bottom: 1rem; font-weight: 600; }
+        .social-media-links { display: flex; gap: 1rem; }
+        .social-media-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-media-links a svg { width: 20px; height: 20px; stroke: var(--dark-text); stroke-width: 2; }
+        .social-media-links a:hover { background: var(--primary-blue); border-color: var(--primary-blue); }
+        .social-media-links a:hover svg { stroke: var(--white); }
+        .kontak-form { display: flex; flex-direction: column; gap: 1rem; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .kontak-form input,
+        .kontak-form textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .kontak-form input:focus,
+        .kontak-form textarea:focus { outline: none; border-color: var(--primary-blue); }
+        .kontak-form textarea { resize: vertical; min-height: 120px; }
+        .btn-form-submit {
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 1.8rem;
+            align-self: flex-start;
+        }
+        .btn-form-submit:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        /* ==============================
+           FINAL CALL TO ACTION
+           ============================== */
+        #final-cta {
+            text-align: center;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: var(--white);
+        }
+        #final-cta h2 { color: var(--white); }
+        #final-cta p {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            font-weight: 300;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .btn-contact {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--white);
+        }
+        .btn-contact:hover {
+            background: #f1f1f1;
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* ==============================
+           FOOTER
+           ============================== */
+        .footer {
+            background: #2c3e50;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 2.5rem 0;
+        }
+        .footer p {
+            color: #bdc3c7;
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        .footer p:first-child {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        /* ==============================
+           STICKY CTA BAR (MOBILE ONLY)
+           ============================== */
+        .sticky-cta-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            z-index: 998;
+            height: 70px;
+        }
+        .sticky-cta-bar .cta-wrapper { display: flex; height: 100%; }
+        .sticky-cta-bar .cta-button {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            gap: 0.5rem;
+            transition: background 0.3s ease;
+        }
+        .sticky-cta-bar .cta-button svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        .sticky-cta-bar .cta-button.whatsapp {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+        .sticky-cta-bar .cta-button.whatsapp svg { stroke: var(--white); }
+        .sticky-cta-bar .cta-button.whatsapp:hover { background: #27ae60; }
+        .sticky-cta-bar .cta-button.phone {
+            border-left: 1px solid #eee;
+            color: var(--primary-blue);
+        }
+        .sticky-cta-bar .cta-button.phone svg { stroke: var(--primary-blue); }
+        .sticky-cta-bar .cta-button.phone:hover { background: #f4f4f4; }
+
+        /* ==============================
+           ANIMASI SCROLL
+           ============================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+           ============================== */
+        @media (max-width: 992px) {
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: 70px; }
+
+            .hero h1 { font-size: 2.5rem; }
+            .hero p.hero-subtitle { font-size: 1.1rem; height: 2rem; }
+
+            .hero-buttons { flex-direction: column; gap: 0.8rem; }
+            .hero-buttons .btn { width: 80%; }
+            .btn-header-cta { display: none; }
+            .sticky-cta-bar { display: block; }
+            #final-cta .contact-buttons { display: none; }
+
+            .menu-toggle { display: flex; }
+            .header-right-wrapper { justify-content: flex-end; }
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active { display: block; }
+            .nav-menu ul { flex-direction: column; width: 100%; }
+            .nav-menu li { margin: 0; text-align: center; }
+            .nav-menu a {
+                padding: 1rem 0;
+                display: block;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .nav-menu a:hover, .nav-menu a::after { background: none; width: auto; }
+
+            .services-grid, .products-grid { grid-template-columns: 1fr; }
+
+            .kontak-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .kontak-info h3 { text-align: center; }
+            .kontak-form { margin-top: 2rem; }
+            .btn-form-submit {
+                align-self: center;
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">Arfa Copy Centre</a>
+
+            <div class="header-right-wrapper">
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="#hero">Beranda</a></li>
+                        <li><a href="#keunggulan">Keunggulan</a></li>
+                        <li><a href="#layanan">Layanan</a></li>
+                        <li><a href="#lokasi">Lokasi</a></li>
+                        <li><a href="#form-kontak">Kontak</a></li>
+                    </ul>
+                </nav>
+                <a href="https://wa.me/6281222623334" class="btn-header-cta" target="_blank">WhatsApp Kami</a>
+
+                <div class="menu-toggle">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Solusi Cepat Kebutuhan Cetak Anda</h1>
+                <p class="hero-subtitle">Kami melayani: <span id="typed-text"></span><span class="cursor"> </span></p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/6281222623334" target="_blank" class="btn btn-hero-primary">Hubungi via WhatsApp</a>
+                    <a href="#layanan" class="btn btn-hero-secondary">Lihat Layanan Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="keunggulan">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item fade-in">
+                    <div class="feature-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+                    <h3>Tenaga Ahli</h3>
+                    <p>Didukung oleh tim profesional yang berpengalaman di bidangnya.</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                    <h3>Layanan Lengkap</h3>
+                    <p>Semua kebutuhan Anda, dari fotocopy, jilid, hingga service mesin.</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
+                    <h3>Harga Kompetitif</h3>
+                    <p>Kualitas terbaik dengan harga yang terjangkau dan bersaing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan">
+        <div class="container">
+            <h2>Layanan Unggulan Kami</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+                    <div class="service-card-content"><h3>Jasa Service Mesin</h3><p>Perbaikan dan perawatan rutin mesin fotocopy oleh <strong>tenaga ahli</strong>. Cepat, tepat, dan bergaransi.</p></div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg></div>
+                    <div class="service-card-content"><h3>Penjualan Mesin Fotocopy</h3><p>Menyediakan mesin fotocopy baru dan rekondisi berkualitas dari berbagai merek ternama.</p></div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
+                    <div class="service-card-content"><h3>Fotocopy & Cetak Dokumen</h3><p>Menerima fotocopy hitam putih/warna dan cetak dokumen <strong>berbagai ukuran</strong> (A4, F4, A3, dll).</p></div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+                    <div class="service-card-content"><h3>Berbagai Macam Jilid</h3><p>Jasa jilid lakban, spiral (kawat/plastik), jilid soft cover, dan hard cover untuk skripsi.</p></div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
+                    <div class="service-card-content"><h3>Jasa Edit Skripsi</h3><p>Bantu rapikan format, margin, daftar isi, dan penomoran halaman skripsi, tesis, Disertasi atau makalah Anda.</p></div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
+                    <div class="service-card-content"><h3>Cetak Foto</h3><p>Cetak foto berbagai ukuran (2x3, 3x4, 4x6, 8R) dengan kualitas kertas foto terbaik dan hasil tajam.</p></div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></div>
+                    <div class="service-card-content"><h3>Laminating Dokumen</h3><p>Jasa laminating untuk KTP, ijazah, sertifikat, dan dokumen penting lainnya.</p></div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg></div>
+                    <div class="service-card-content"><h3>Burning CD / DVD</h3><p>Menerima jasa pindah data (burning) ke keping CD , lengkap dengan cover dan label print.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk">
+        <div class="container">
+            <h2>Produk Kami</h2>
+            <div class="products-grid">
+                <div class="product-card fade-in">
+                    <div class="product-card-icon-large"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0L12 2.69z"></path></svg></div>
+                    <div class="product-card-content"><h3>Tinta & Toner</h3><p>Tersedia untuk semua merek populer, original dan berkualitas.</p></div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-card-icon-large"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+                    <div class="product-card-content"><h3>Spare Part</h3><p>Drum, roller, fuser, dan komponen lainnya. Lengkap!</p></div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-card-icon-large"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
+                    <div class="product-card-content"><h3>Produk Lainnya</h3><p>Kami juga menjual ATK, keping CD/DVD kosong, dan kebutuhan pendukung lainnya.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lokasi">
+        <div class="container">
+            <h2>Temukan Kami</h2>
+            <p class="lokasi-alamat">
+                Depan Alfamart, Jl. Pangeran Suryanegara, Pamijahan,
+                <br>Kec. Plumbon, Kabupaten Cirebon, Jawa Barat 45155
+            </p>
+            <div class="map-container fade-in">
+                <iframe
+                    title="Lokasi Arfa Copy Centre di Google Maps"
+                    src="https://maps.google.com/maps?q=Arfa%20Copy%20Centre%2C%20Depan%20Alfamart%2C%20Jl.%20Pangeran%20Suryanegara%2C%20Pamijahan%2C%20Kec.%20Plumbon%2C%20Kabupaten%20Cirebon%2C%20Jawa%20Barat%2045155&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="450"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="form-kontak">
+        <div class="container">
+            <h2>Kirim Pesan</h2>
+            <p class="section-subtitle">Ada pertanyaan lebih lanjut? Isi formulir di bawah ini.</p>
+
+            <div class="kontak-wrapper">
+
+                <div class="kontak-info fade-in">
+                    <h3>Informasi Kontak</h3>
+                    <div class="info-item">
+                        <div class="info-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                        <div class="info-item-text"><p><strong>Alamat</strong><br>Depan Alfamart, Jl. Pangeran Suryanegara, Pamijahan, Kec. Plumbon, Kab. Cirebon, Jawa Barat 45155</p></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                        <div class="info-item-text"><p><strong>Jam Buka</strong><br>Senin - Sabtu: 06:00 - 22:00 WIB<br>Minggu: 07:00 - 22:00 WIB</p></div>
+                    </div>
+                    <div class="social-media-icons">
+                        <h4>Ikuti Kami</h4>
+                        <div class="social-media-links">
+                            <a href="#" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                            <a href="#" title="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                            <a href="#" title="TikTok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4A6.2 6.2 0 0 1 22 10.2v3.3a.5.5 0 0 1-1 0v-3.3a5.2 5.2 0 0 0-4.5-5.2H16v8a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5h5.5v3.3a.5.5 0 0 1-1 0V4H6a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h5a4 4 0 0 0 4-4V4h.5Z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="#" method="POST" class="kontak-form fade-in">
+                    <div class="form-group"><label for="nama">Nama Anda</label><input type="text" id="nama" name="nama" required placeholder="Contoh: Budi Santoso"></div>
+                    <div class="form-group"><label for="email">Email atau No. WhatsApp</label><input type="text" id="email" name="email" required placeholder="Contoh: budi@gmail.com / 0812..."></div>
+                    <div class="form-group"><label for="subjek">Subjek</label><input type="text" id="subjek" name="subjek" placeholder="Contoh: Pertanyaan Jasa Service"></div>
+                    <div class="form-group"><label for="pesan">Pesan Anda</label><textarea id="pesan" name="pesan" rows="5" required placeholder="Tuliskan pesan Anda di sini..."></textarea></div>
+                    <button type="submit" class="btn btn-form-submit">Kirim Pesan</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="final-cta">
+        <div class="container">
+            <h2>Masih Ragu?</h2>
+            <p>Hubungi kami langsung untuk konsultasi cepat via WhatsApp atau Telepon. Tim kami siap membantu Anda!</p>
+            <div class="contact-buttons">
+                <a href="https://wa.me/6281222623334" target="_blank" class="btn btn-contact">WhatsApp Toko</a>
+                <a href="tel:+6285724909513" class="btn btn-contact btn-secondary">Telepon CS</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>Arfa Copy Centre</strong></p>
+            <p>Depan Alfamart, Jl. Pangeran Suryanegara, Pamijahan, Kec. Plumbon, Kab. Cirebon, Jawa Barat 45155</p>
+            <p>© 2025 Arfa Copy Centre. Semua Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div class="sticky-cta-bar">
+        <div class="cta-wrapper">
+            <a href="https://wa.me/6281222623334" target="_blank" class="cta-button whatsapp">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>WhatsApp Toko</span>
+            </a>
+            <a href="tel:+6285724909513" class="cta-button phone">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>Telepon CS</span>
+            </a>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Skrip untuk Menu Mobile ---
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+
+        // --- Skrip untuk Animasi Scroll ---
+        const fadeInElements = document.querySelectorAll('.fade-in');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeInElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Skrip untuk Animasi Teks Dinamis ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const typedTextSpan = document.querySelector("#typed-text");
+            if (!typedTextSpan) return;
+
+            const textArray = ["Cetak Dokumen", "Jilid Skripsi", "Service Mesin", "Cetak Foto", "Spare Part"];
+            const typingDelay = 100;
+            const erasingDelay = 60;
+            const newTextDelay = 2000;
+            let textArrayIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex++;
+                    if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                    setTimeout(type, typingDelay + 1100);
+                }
+            }
+
+            setTimeout(type, newTextDelay - 1000);
+        });
+    </script>
+
+</body>
+</html>
